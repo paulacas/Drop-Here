@@ -1,0 +1,49 @@
+- !<AssetImportMetadata/9a479171-5bf1-49ec-9758-6de03897f52e>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 1ccf3b69-b065-4623-982c-8ff9b052b369
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 1ccf3b69-b065-4623-982c-8ff9b052b369
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> aebaba6e-b9b7-4e0e-97b8-4a0c71de1dd4
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/aebaba6e-b9b7-4e0e-97b8-4a0c71de1dd4>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  ComponentUid: b5b3be3b-5fbd-4c5d-be61-7cc82cf69d26
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    demoUserId: false
+    supabaseProject: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - supabaseProject: !<reference.SupabaseProject> 00000000-0000-0000-0000-000000000000
+      demoUserId: preview-user-a
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input Asset.SupabaseProject supabaseProject
+    - '// @input string demoUserId = "preview-user-b" {"hint":"Preview user ID (change this to simulate another user)"}'

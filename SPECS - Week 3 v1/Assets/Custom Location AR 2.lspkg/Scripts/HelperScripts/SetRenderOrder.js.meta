@@ -1,0 +1,46 @@
+- !<AssetImportMetadata/00cad936-bcb8-7d30-3f9e-4d9f75f51ac7>
+  ImportedAssetIds:
+    JavaScriptAsset: !<reference> bbc8c962-3803-41c8-ae04-946aed621c4c
+  ImporterName: JavaScriptAssetImporter
+  PrimaryAsset: !<reference> bbc8c962-3803-41c8-ae04-946aed621c4c
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    AssetLibraryId: 7eEDXkWHbYfZ6BCIra3PfW
+  AssetDataMap:
+    JavaScriptAsset: !<own> db48b4b7-a762-4cd2-a8bd-a2c316b6ab48
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<ScriptAssetData/db48b4b7-a762-4cd2-a8bd-a2c316b6ab48>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 1
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  ComponentUid: 4652c3ba-48e5-4f58-a947-8cbfefc53a63
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    renderOrder: false
+    segmentation: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - segmentation: !<reference.PostEffectVisual> 00000000-0000-0000-0000-000000000000
+      renderOrder: 1000
+  ScriptTypes:
+    -
+      {}

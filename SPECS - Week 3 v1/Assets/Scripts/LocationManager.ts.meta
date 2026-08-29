@@ -1,0 +1,49 @@
+- !<AssetImportMetadata/0aa3874b-11a1-4ae8-91d4-84efc9a359d7>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> bacecc7a-3e7a-4141-8ca8-45c381471b17
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> bacecc7a-3e7a-4141-8ca8-45c381471b17
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 59fb004d-b972-48c6-9cb6-b28bdebb2637
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/59fb004d-b972-48c6-9cb6-b28bdebb2637>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  ComponentUid: 9e0c05db-d6e9-482e-ac5b-c89da26982e3
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    demoLatitude: false
+    demoLongitude: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - demoLatitude: 40.416801
+      demoLongitude: -3.703800
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input float demoLatitude = 40.4168 {"hint":"Preview latitude used instead of device GPS"}'
+    - '// @input float demoLongitude = -3.7038 {"hint":"Preview longitude used instead of device GPS"}'

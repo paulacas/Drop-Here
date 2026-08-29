@@ -1,0 +1,80 @@
+- !<AssetImportMetadata/b361a64a-6478-9ca3-f85e-02bab92a8e41>
+  ImportedAssetIds:
+    JavaScriptAsset: !<reference> 486cb3f1-0a7d-4129-81a1-f39459c85cb5
+  ImporterName: JavaScriptAssetImporter
+  PrimaryAsset: !<reference> 486cb3f1-0a7d-4129-81a1-f39459c85cb5
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    AssetLibraryId: 7eEDXkWHbYfZ6BCIra3PfW
+  AssetDataMap:
+    JavaScriptAsset: !<own> 327a8dd4-9fdc-45e7-8d0e-afa8a52014f3
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<ScriptAssetData/327a8dd4-9fdc-45e7-8d0e-afa8a52014f3>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 1
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  ComponentUid: be02b601-846e-41ba-b1f4-8beeab7ac9f5
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    advanced: false
+    failedTexture: false
+    goToHintTexture: false
+    hintAnimation: false
+    hintText: false
+    hintUI: false
+    loadingRing: false
+    locationContent: false
+    locationController: false
+    locationGraphics: false
+    locationGraphicsTexture: false
+    locationLoadingPreview: false
+    locationName: false
+    onDownloadFail: false
+    onDownloaded: false
+    onLocationFound: false
+    onLocationLost: false
+    pointAtHintTexture: false
+    sendBehaviorTrigger: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - locationName: ""
+      locationGraphicsTexture: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      sendBehaviorTrigger: false
+      onLocationFound: OnLocationFound
+      onLocationLost: OnLocationLost
+      onDownloaded: OnLocationDownloaded
+      onDownloadFail: OnLocationFailed
+      advanced: false
+      locationContent: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      hintText: !<reference.Text> 00000000-0000-0000-0000-000000000000
+      locationController: !<reference.ScriptComponent> 00000000-0000-0000-0000-000000000000
+      locationGraphics: !<reference.Image> 00000000-0000-0000-0000-000000000000
+      hintAnimation: !<reference.Image> 00000000-0000-0000-0000-000000000000
+      locationLoadingPreview: !<reference.Image> 00000000-0000-0000-0000-000000000000
+      loadingRing: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      hintUI: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      goToHintTexture: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      pointAtHintTexture: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      failedTexture: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}

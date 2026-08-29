@@ -1,0 +1,58 @@
+- !<AssetImportMetadata/78ed1823-3ae1-44b6-8129-c22bbb27d92d>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 27c8f773-2013-453b-8cc1-70e7873852cb
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 27c8f773-2013-453b-8cc1-70e7873852cb
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> cf4c93ea-0c25-4095-8d13-c0861f2f8185
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/cf4c93ea-0c25-4095-8d13-c0861f2f8185>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  ComponentUid: 42b64afb-6dd8-437d-80bc-48213e784aab
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    captureService: false
+    capturedImage: false
+    heartReactionTexture: false
+    laughReactionTexture: false
+    surpriseReactionTexture: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - captureService: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      capturedImage: !<reference.Image> 00000000-0000-0000-0000-000000000000
+      heartReactionTexture: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      laughReactionTexture: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      surpriseReactionTexture: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input AssignableType_1 captureService
+    - // @input Component.Image capturedImage
+    - // @input Asset.Texture heartReactionTexture
+    - // @input Asset.Texture laughReactionTexture
+    - // @input Asset.Texture surpriseReactionTexture

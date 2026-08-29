@@ -1,0 +1,152 @@
+DROP HERE — CLAD / CODEX PROMPT LOG
+
+01 — API VALIDATION & PROJECT SETUP
+
+Inspect the current SPECS project and check the official Lens Studio APIs available for combining still photo capture with Connected Lenses. We eventually need to capture a still image with CameraModule and use Connected Lenses / Spectacles Sync Kit for remote friends. Before building anything, verify whether CameraModule.requestImage can be used in the same publishable Spectacles Lens as ConnectedLensModule under the current privacy restrictions. Do not build the experience yet or add unnecessary systems. Report whether the combination is supported, any permission/privacy limitations, the simplest supported architecture, and the exact modules/packages required.
+
+Prepare the project dependencies for Daily Spot. Install/add Spectacles Sync Kit, the required CameraModule, and the InternetModule required for Transparent Permission compatibility. Keep the project configured for Spectacles. Do not implement capture, networking, UI, prompts, storage, reactions, or spatial placement yet. Keep changes minimal and explain any manual Lens Studio assignment.
+
+02 — CAMERA & PHOTO CAPTURE
+
+Implement a minimal still-photo capture test using the existing CameraModule. Trigger one still capture with CameraModule.requestImage(), keep the returned ImageFrame/texture locally, and display it on a simple test surface in front of the user. Add only the minimum interaction required. Handle permission denial and capture failure safely. Keep the code modular so the image can later be used by a Polaroid. Keep the real capture test for physical Spectacles.
+
+For the normal SPECS Interactive Preview, follow the official SPECS Crop sample architecture from Assets/Scripts/CameraService.ts and Assets/Scripts/PictureBehavior.ts. Detect the editor with global.deviceInfoSystem.isEditor(). In Preview, request CameraModule.CameraId.Default_Color, set imageSmallerDimension like the sample, call CameraModule.requestCamera(request), retain the camera Texture and CameraTextureProvider, listen for frames, and freeze the current frame on shutter with ProceduralTextureProvider.createFromTexture(cameraTexture). Pass it through the shared captured-photo output. On physical SPECS, keep CameraModule.requestImage() for high-resolution capture. Remove failed DeviceCameraTexture, liveTarget, secondary-camera, render-target, and static demo-image fallbacks. Do not require webcam mode or change Preview settings.
+
+Add one floating square 3D live camera preview panel. It should follow the user's head/camera, always face the user, remain stable and readable, and expose distance, dimensions, vertical offset, and center-crop amount when useful. Use one centered square crop without stretching. The frozen captured image must be truly 1:1 and match the exact preview framing. Keep exactly one opaque preview surface and hide the captured-result surface until a photo is taken.
+
+After capture, show the frozen photo at the same size and proportion as the preview. Before placing it, show two working 3D buttons between the photo and shutter: green OK and orange RETRY. Make them large, close together, rounded, opaque, and interactable. RETRY returns to the same live preview shown at the beginning. OK fixes the image spatially at the place where it was taken, at a smaller size. Once confirmed, disable returning to take another photo.
+
+Use the final review labels: green button “DROP IT HERE” and orange button “RETAKE”. Both must have the same height, corner radius, typography, and clear separation. Use centered white text, optionally ✓ and ↻. Keep their callbacks, Interactables, and colliders. The review photo should be large and higher in the card, with the two buttons grouped below it and no overlap. Remove the red shutter button from the review screen.
+
+Add a quick white camera-flash effect when the shutter is pressed, then show the captured photo.
+
+03 — POLAROID & LOCAL DROP PLACEMENT
+
+Turn the confirmed square photo into a simple 3D Polaroid with a white frame and larger bottom border. On OK, replace the review surface with this Polaroid at the same world position. It must remain fixed in world space and not follow the user.
+
+The user's confirmed Drop must appear directly in front of them where it was dropped. Preserve the correct X, Y, and distance, not only the depth. Keep one square 3D rounded white frame behind the photo, with the photo centered and slightly larger relative to the frame. Do not create two backgrounds. The transition from preview to review to placed Drop must keep the photo proportions consistent.
+
+When the Drop is placed, hide the camera/review white card. Each placed photo keeps its own larger white 3D rounded frame. The local Drop must remain visible normally. Ensure no remote Drop appears behind the user's own Drop; if a remote position conflicts, move the remote Drop.
+
+04 — LOCATION, SUPABASE & PHOTO STORAGE
+
+Replace exact spatial-anchor persistence with location-radius Drops. Remove old Spatial Anchors persistence/package usage. Add a small LocationManager. On real SPECS, use the Location API for current latitude/longitude. In Preview, use configurable demo coordinates. Compare the current location with Drop coordinates.
+
+Do not use Lens Studio CloudStorageModule or Connected Lens sessions for asynchronous multi-user Drops. Use the current SPECS 27 Snap Cloud/Supabase architecture with specs-devs/packages/SupabaseClient, specs-devs/packages/SnapCloudExamples, and the Snap Cloud World Kindness Day sample. Create a DropRepository using the existing SupabaseProject DropHere asset. Do not depend on imported database types.
+
+Initialize Supabase with createClient from SupabaseClient.lspkg/supabase-snapcloud, set globalThis.supabaseModule = require("LensStudio:SupabaseModule"), and call createClient(supabaseProject.url, supabaseProject.publicToken). Do not pass the SupabaseProject asset itself. Disable the SnapCloudExamples scene object and example runtime scripts, but keep the package installed for reference. RLS allows anon access for the initial test.
+
+Store Drop metadata in public.drops: dropId/drop_id, userId/demoUserId, latitude, longitude, createdAt, photo_path, and reaction_counts. Generate a unique drop_id using the demo user ID and current timestamp. Use normal insert, not upsert. Log Supabase errors with error.code, error.message, error.details, and error.hint.
+
+Do not insert a test Drop on startup. On startup, only query nearby Drops. When the user presses OK, generate the drop_id, upload the frozen photo to the public drop-photos bucket using a unique path such as drops/<drop_id>.jpg, and only after upload succeeds insert the row with current user, location, timestamp, empty reaction_counts, and photo_path. Reuse the official SnapCloudExamples ImageCaptureUploader approach. Then query nearby Drops again. Log upload success, photo_path, and insert success.
+
+Use configurable Preview demo users. Expose demoUserId clearly in the DropRepository Inspector and log [DropRepository] Current demo user: <id>. Test asynchronously with preview-user-a and preview-user-b so one user's saved photos remain after restart and can be loaded by the other user. Never auto-upload a Drop during this test.
+
+Use a 50 m nearby radius in the final version. Only consider Drops from the last 7 days. Show at most 10 nearby Drops, newest first. A user may have only one active Drop within the same 50 m area. Never show the current user's database Drop as a friend Polaroid.
+
+Refresh Supabase every 30 seconds and after uploading a Drop or saving a reaction. Track Drops by drop_id. Do not duplicate or reconstruct an existing visible Polaroid; only update its data/reactions. Add newly valid Drops. Log [DropRefresh] new=<n> existing=<n>.
+
+05 — HIDDEN DROPS, UNLOCK & REVEAL
+
+On startup, query and count valid nearby Drops but do not display remote Polaroids before the user is allowed to reveal them. Show “<N> hidden drops nearby” and “Leave yours to reveal them”. After the user's Drop uploads successfully, reveal/load nearby remote Polaroids with an appearance animation while keeping the user's local Polaroid visible.
+
+On startup, check whether the current user already has an active Drop within 50 m from the last 7 days. If so, consider the user already contributed and reveal remote Drops immediately without requiring another upload. Recompute this when demoUserId changes. Do not block viewing merely because the user cannot create another Drop. Log whether the user has an active own Drop and how many remote Drops were revealed.
+
+Add persistent zone unlocking. When a user leaves a Drop, save in Supabase that the 50 m zone is unlocked for that user for 7 days, including user identifier, reference location, and unlocked timestamp. On Lens start, check for an active unlock within 50 m before deciding whether to hide or show Drops. A new Drop renews the unlock for 7 days.
+
+If there are no other Drops within 50 m after the user leaves theirs, briefly show “YOU'RE THE FIRST DROP HERE ✦” in a small floating white/cream rounded panel, then fade it out. Do not show it when other nearby Drops exist.
+
+Remote Drops must never appear on the start or camera screens. They appear only after a confirmed Drop or when the user's zone is already unlocked.
+
+06 — REMOTE PHOTO LOADING & VISUALS
+
+For each valid remote Drop with photo_path, obtain the public Storage URL and load it with the supported RemoteMediaModule/Snap Cloud approach. Use RemoteMediaModule.loadResourceAsImageTexture(...) and assign the returned texture to the same Image.mainPass.baseTex property used by the working local Polaroid. Keep remote Texture references alive.
+
+Reuse the same createPolaroid(texture, position, ...) visual builder for local and remote images. Both paths must use the same hierarchy, Image component, independent photo material instance, texture slot, UV/crop, frame, render order, and layers. Do not build a separate remote photo plane or assign the texture to the white frame material. Only create a remote Polaroid when it has a valid photo_path; do not show empty white frames.
+
+Each remote Drop must have a world-space RemoteDropRoot with scale (1,1,1), a white warm rounded 3D frame, and the photo as sibling objects. Put the frame 0.5–1 cm behind the photo relative to the camera. The frame is about 10–15% larger and cannot cover the image. The photo remains opaque, square, correctly proportioned, and centered.
+
+Remote photos and frames should be significantly larger than before. In the final adjustment, make remote Drops about 200% larger than the user's newly placed Drop because they were hard to see. The photo, frame, information text, and reaction panel must scale together proportionally. When increasing only the photo inside a frame, keep a clean uniform border and preserve aspect ratio.
+
+07 — REMOTE DROP DISTRIBUTION
+
+Load all existing valid Drops within 50 m; a newly created Drop must be added to the existing set, never replace or clear it. Prioritize nearest GPS Drops first.
+
+Place remote Drops around the current user at reveal time using the current camera pose, not saved XYZ positions. Use world-space positions approximately 2–5 m away, with Drops in front, at the sides, and behind when enough exist so the user must look, turn, and move to discover them. Once placed, they remain stable and do not follow the head.
+
+Every Drop must face the user's current camera when spawned. Use the working WorldCameraFinderProvider approach and correct SIK distances rather than cameraProvider.forward(), which points backward. Maintain unique angular and spatial positions and enough horizontal, vertical, and depth separation so photos, frames, information text, and reaction panels never overlap. No remote Drop may appear behind the user's own Drop in the same line of sight. If it conflicts, move the complete remote Drop container, not only its photo.
+
+The complete visual footprint must be considered during overlap detection: photo, frame, text, and open reaction panel. Never place multiple Drops at the same position or angle. Test with at least five simultaneous Drops. All must be fully visible and oriented toward the user.
+
+08 — REACTION SYSTEM
+
+Confirmed remote Polaroids can be selected. Tapping a Drop enlarges the photo and frame while keeping the reaction panel at its own fixed size. The selected photo should double in size in the final behavior. Keep it enlarged until the same photo is tapped again, another photo is selected, or it is deselected. The information text scales proportionally with the selected Drop. When deselected or another Drop is selected, restore the original size and hide the reaction panel.
+
+Show a compact rounded white reaction panel centered directly beneath the selected photo, with a small margin. It must not appear until a photo is selected. Keep it spatially attached to that Drop, aligned to the same orientation, above the background in depth, and do not let it overlap other Drops.
+
+Use exactly three reaction buttons: love, funny, and wow. Use the real transparent PNG assets reaction_love.png, reaction_funny.png, and reaction_wow.png from Assets. Do not use system emojis or Text components. The three icons must be visible, evenly spaced, centered, similarly sized, and rendered in front of the panel. Their PNG alpha must remain fully transparent without tiling, stretching, or white squares.
+
+Build each reaction as an independent sibling runtime button with its own SceneObject, collider, and SIK Interactable. Reuse exactly the same proven runtime button construction/registration path as the working blue EMOTIONS button. Assign each button's own collider before registering with InteractionManager and verify that getInteractableByCollider maps to that exact Interactable. Decorative icon visuals must not intercept input.
+
+On press, scale the selected reaction visual to about 1.12–1.15x, restore it on release, close the reaction panel, and run the spatial reaction animation. Use the custom graphic, make it appear in front of the Polaroid, animate upward for about 0.8 s with a slight scale increase and fade, then disappear.
+
+After reacting, place exactly one persistent selected reaction icon in the upper-right corner of that photo. Only one reaction may be selected per photo. The corner icon must be superimposed on the photo, use a transparent background, be three times the original size in the final adjustment, and appear with a visible zoom animation. It must remain anchored to that Drop.
+
+Persist remote Drop reactions in the reaction_counts JSONB field using keys love, funny, and wow. Before updating, read the latest counts, increment only the selected key, and update the row by drop_id. Keep local state refreshed and load counts when Polaroids appear. Reactions must persist across Preview restarts and demo-user changes. Never update another Drop or the current user's own Drop by mistake. Refresh Supabase after saving.
+
+09 — DROP INFORMATION
+
+Show one compact information line below every Drop, including the user's own Drop and all remote Drops: distance from the user's current location to the GPS location where the Drop was created, plus elapsed time. Use formats such as “12m · 2h ago”, “35m · 3d ago”, “now”, and use meters below 1 km.
+
+The text must be large enough to read, centered, fully opaque, and positioned above the white frame/background but below the photo. Use black text on the white frame for the user's Drop and a clearly legible color for all Drops. Optionally use the existing location icon asset to the left if it remains legible. It must be a child of the Drop container, face the user with the Drop, scale when the Drop is selected, and never overlap the photo, reactions, or other Drops.
+
+10 — START SCREEN
+
+Replace the Daily Spot prompt UI with a compact head-following DROP HERE start card. Show:
+
+DROP HERE
+Leave yours to reveal them
+[ location icon + X hidden drops nearby ]
+[ camera icon + LEAVE A DROP ]
+[ gallery icon + MY DROPS ]
+
+The card follows the head/camera and always faces the user. Use the existing proven RenderMeshVisual background method: warm off-white, opaque, rounded corners, compact spacing, and black/dark text. Keep every readable text element on a visible background. Do not change the working renderer method once visible.
+
+Keep LEAVE A DROP as the primary blue button and MY DROPS as a secondary orange/peach button. Use these colors: primary START/LEAVE A DROP/OK #4F7CFF, RETRY #F3A55B, secondary #F7F1E7, dark text #241B18, colored-button text #FFFFFF, selected/active #FFD166. Buttons must have clean rounded pill corners that do not look stretched.
+
+Use the real PNG assets icon-camera.png, icon-gallery.png, and icon-localizacion.png as Image/textures with their transparent backgrounds and original colors. Do not use Unicode symbols. Put camera/gallery icons left of their button text and the location icon left of the nearby count, vertically centered and proportionally scaled.
+
+The final CTA must keep its existing working Interactable and collider. Separate the blue visual background and LEAVE A DROP text into visual children so root scale does not enlarge the text incorrectly. Keep all content inside the main card with comfortable bottom padding.
+
+11 — CAMERA & REVIEW UI
+
+Make the camera screen consistent with the start screen: a compact warm-white rounded card containing the opaque square preview and a circular red shutter button. The preview and card should be smaller than the initial version; use the final tuned square layout around 7x7 where applicable. The shutter must sit visibly on top of the white card, below the preview without overlap, and appear only on the camera screen. Remove any extra blue or red background rectangles.
+
+Use the same white-card spacing on the review screen. Keep the captured photo opaque and square, with DROP IT HERE and RETAKE inside the card below it. Use less extreme corner rounding on camera/review backgrounds if it looks distorted. Keep all button visuals, text, Interactables, and colliders aligned.
+
+Add short button feedback and screen transitions. On press, briefly reduce and restore button scale. Then fade and slightly scale out the current panel. Only after it is fully disabled should the next panel fade/scale in. The next panel can be prepared in memory but must remain invisible until the current one finishes. Total transition duration should be about 0.25–0.35 s. Block extra taps during transitions. Apply this to LEAVE A DROP, MY DROPS, DROP IT HERE/OK, RETAKE, Back, and other screen changes. Never show two main panels at once or a blank/parpopping frame.
+
+12 — MY DROPS
+
+Add a secondary MY DROPS button below LEAVE A DROP. If there are new reactions, show text such as “MY DROPS · 3 new reactions”. Open a screen containing the user's latest Drops in newest-first order. Each item shows its photo and reaction counts. If no Drops exist, show a simple empty state inviting the user to leave the first Drop.
+
+The MY DROPS screen must use the same warm white/cream rounded background as the start screen, with all text fully inside it and comfortable margins. Make the content large and balanced without excessive top space. Remove the unexplained red dot/heart from this screen.
+
+Add a working rounded blue Back button with a visible colored background. It appears only on MY DROPS, is placed below the text inside the card, uses the same proven button interaction logic, and returns to the start screen. When returning, close MY DROPS completely but keep the MY DROPS button visible on the start screen. Never show the MY DROPS screen while viewing nearby Drops.
+
+Support an Inspector simulator that can make it appear that the user's Drops have received reactions.
+
+13 — FINAL DEBUGGING & CONSTRAINTS
+
+Keep the current camera, square capture, Supabase, location, reveal, placement, reactions, and UI systems isolated when fixing a specific issue. Do not rewrite working architecture or introduce extra cameras, surfaces, packages, networking, or storage systems.
+
+Fix runtime interaction by using each cloned button's own collider and Interactable. Register them with InteractionManager only after assigning the correct collider. Keep interactive siblings under non-interactive containers so event bubbling does not cause a photo to steal a button press. Preserve original scale values for press feedback rather than multiplying repeatedly.
+
+Keep visual state mutually exclusive:
+CAMERA — live preview visible; review photo and final Drop hidden.
+REVIEW — live preview hidden; captured photo and confirmation buttons visible; red shutter hidden.
+PLACED — camera/review card hidden; final local Drop and eligible remote Drops visible.
+
+Fix compilation/runtime errors instead of adding required Inspector inputs that are left unassigned. In particular, avoid unsupported Component.RoundedRectangle usage and ensure any referenced method such as positionReactionPanel exists. Resolve “Component is not yet awake” ordering issues for FloatingCameraPreviewPanel and SIK ConfigurationValidator.
+
+Verify changes in Lens Studio Preview, including actual rendered sizes, depth, transparency, button hit areas, transitions, Supabase insert/query/upload logs, remote photo loading, five-Drop distribution, reaction persistence, and state visibility. Do not treat TypeScript compilation alone as visual or functional success.

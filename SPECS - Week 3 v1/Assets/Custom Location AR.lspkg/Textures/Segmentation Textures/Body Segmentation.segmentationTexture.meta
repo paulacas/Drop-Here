@@ -1,0 +1,16 @@
+- !<AssetImportMetadata/6abae911-ada9-02b5-8a4e-c0cc4d9578f3>
+  ImportedAssetIds:
+    Texture: !<reference> a6ff6998-2ac7-4157-8036-1036b8a40c82
+  ImporterName: SegmentationTextureImporter
+  PrimaryAsset: !<reference> a6ff6998-2ac7-4157-8036-1036b8a40c82
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    AssetLibraryId: 7eEDXkWHbYfZ6BCIra3PfW
+  AssetDataMap:
+    {}
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000

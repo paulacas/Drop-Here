@@ -1,0 +1,16 @@
+- !<AssetImportMetadata/5cc6a45d-9d4d-0600-e83e-e7d28504ffb3>
+  ImportedAssetIds:
+    LocationMesh: !<reference> 988820df-a1bc-46d7-9ad1-7eebaa3c76ad
+  ImporterName: LocationMeshImporter
+  PrimaryAsset: !<reference> 988820df-a1bc-46d7-9ad1-7eebaa3c76ad
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    AssetLibraryId: 7eEDXkWHbYfZ6BCIra3PfW
+  AssetDataMap:
+    {}
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000

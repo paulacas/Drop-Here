@@ -1,0 +1,7 @@
+- !<SegmentationTexture/abeb5af4-16f3-4ac9-bea8-b32a7a0dcd59>
+  PackagePath: ""
+  SegmentationType: Body
+  InvertMask: false
+  Feathering: 0.500000
+  RefineEdge: false
+  TrackingScope: !<reference> 00000000-0000-0000-0000-000000000000

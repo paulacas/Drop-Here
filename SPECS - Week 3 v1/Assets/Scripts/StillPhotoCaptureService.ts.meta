@@ -1,0 +1,49 @@
+- !<AssetImportMetadata/fe8ad090-64da-4b34-8d0e-01cded4377b6>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 7577ca35-b802-43f1-95bd-6e4705fb083e
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 7577ca35-b802-43f1-95bd-6e4705fb083e
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 71fa0dae-a463-4f1b-9e4c-fdfaedc02a01
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/71fa0dae-a463-4f1b-9e4c-fdfaedc02a01>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  ComponentUid: 10df3469-88c5-48af-a58a-e9bb882dff6f
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    liveCropTexture: false
+    stillCropTexture: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - liveCropTexture: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      stillCropTexture: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input Asset.Texture liveCropTexture {"hint":"Center-cropped live camera texture used by the viewfinder and Preview capture"}'
+    - '// @input Asset.Texture stillCropTexture {"hint":"Dedicated crop texture used for the high-resolution still on physical Specs"}'
