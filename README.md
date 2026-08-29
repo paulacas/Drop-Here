@@ -8,7 +8,7 @@
 
 <br>
 
-[![WATCH DEMO](https://img.shields.io/badge/▶_WATCH_DEMO-000000?style=for-the-badge)](PUT_VIDEO_LINK_HERE)
+[![WATCH DEMO](https://img.shields.io/badge/▶_WATCH_DEMO-000000?style=for-the-badge)]([PUT_VIDEO_LINK_HERE](https://drive.google.com/file/d/1g5hWgOfMHGU-uODOTkP2etTbZb_pvOxg/view?usp=sharing))
 [![CLAD LOG](https://img.shields.io/badge/✦_CLAD_PROMPT_LOG-8A2BE2?style=for-the-badge)](https://docs.google.com/document/d/1LDjtZFzy-v1Qsutfx4d7eJZ_P4ReyhQgI6HTOgdRMn0/edit?usp=sharing)
 
 <br>
